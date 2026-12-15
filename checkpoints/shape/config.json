@@ -1,0 +1,106 @@
+{
+  "models": {
+    "denoiser": {
+      "name": "VoxelFlowMMEncoderDecoderModel",
+      "args": {
+        "in_channels": 4,
+        "out_channels": 4,
+        "model_channels": 2048,
+        "mllm_cond_channels": 8192,
+        "dino_cond_channels": 4096,
+        "dino_pack_size": 1,
+        "num_blocks": 32,
+        "num_heads": 16,
+        "num_head_channels": 128,
+        "mlp_ratio": 4.5,
+        "voxel_channels": 384,
+        "num_voxel_blocks": 2,
+        "rope_freq": [
+          1.0,
+          10000.0
+        ],
+        "norm_type": "rms",
+        "internal_guidance_layer": 4,
+        "ffn_type": "swiglu",
+        "voxel_ffn_type": "swiglu",
+        "mm_encoder_ffn_type": "swiglu",
+        "mm_encoder_num_blocks": 5,
+        "mm_encoder_num_heads": 16,
+        "mm_encoder_mlp_ratio": 4.5,
+        "mm_encoder_norm_type": "rms",
+        "use_gated_attention": true,
+        "use_spatial_condition": true,
+        "use_spatial_point_condition": true,
+        "spatial_point_channels": 384,
+        "spatial_point_mlp_depth": 2,
+        "spatial_post_pool_mlp_depth": 2,
+        "spatial_point_mlp_ratio": 4.0,
+        "spatial_post_pool_mlp_ratio": 4.5,
+        "spatial_pooling_modes": [
+          1,
+          2,
+          "max"
+        ],
+        "spatial_point_fourier_bands": 8,
+        "spatial_encode_point_tokens": true,
+        "spatial_window_size": 8
+      }
+    }
+  },
+  "dataset": {
+    "args": {
+      "normalization": {
+        "mean": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "std": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "vecfield_trunc": 8.0,
+      "multimodal_image_size": 1024,
+      "multimodal_preprocessor": {
+        "name": "MultimodalFeaturePreprocessor",
+        "args": {
+          "mllm_model_name": "Qwen/Qwen3-VL-2B-Instruct",
+          "dino_model_name": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+          "mllm_image_size": 384,
+          "dino_image_size": 512,
+          "dino_dynamic_resolution": false,
+          "spatial_dino_image_size": 512,
+          "spatial_dino_dynamic_resolution": true,
+          "dino_patch_tokens_only": false,
+          "drop_mllm_prefix": true
+        }
+      }
+    }
+  },
+  "trainer": {
+    "args": {
+      "pred_type": "x_0",
+      "sigma_min": 1e-05,
+      "multimodal_feature_model": {
+        "name": "MultimodalFeatureExtractor",
+        "args": {
+          "mllm_model_name": "Qwen/Qwen3-VL-2B-Instruct",
+          "dino_model_name": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+          "dtype": "bf16",
+          "mllm_num_layers": 4,
+          "dino_num_layers": 4,
+          "dino_patch_tokens_only": false,
+          "dino_max_batch_tokens": 65536,
+          "compile": false,
+          "compile_mllm": false,
+          "compile_dino": false,
+          "freeze": true
+        }
+      }
+    }
+  }
+}
