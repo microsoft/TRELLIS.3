@@ -947,7 +947,7 @@ struct AABB
 
 struct ArrayBase
 {
-	ArrayBase(uint32_t _elementSize, int memTag = MemTag::Default) : buffer(nullptr), elementSize(_elementSize), size(0), capacity(0)
+	ArrayBase(size_t _elementSize, int memTag = MemTag::Default) : buffer(nullptr), elementSize(_elementSize), size(0), capacity(0)
 	{
 #if XA_DEBUG_HEAP
 		this->memTag = memTag;
@@ -1123,7 +1123,7 @@ struct ArrayBase
 #endif
 
 	uint8_t *buffer;
-	uint32_t elementSize;
+	size_t elementSize;
 	uint32_t size;
 	uint32_t capacity;
 #if XA_DEBUG_HEAP
@@ -1367,7 +1367,7 @@ public:
 			memset(tmp.data(), 0, tmp.size() * sizeof(uint64_t));
 			// If only height has changed, can copy all rows at once.
 			if (rowStride == m_rowStride) {
-				memcpy(tmp.data(), m_data.data(), m_rowStride * min(m_height, h) * sizeof(uint64_t));
+				memcpy(tmp.data(), m_data.data(), sizeof(uint64_t) * m_rowStride * min(m_height, h));
 			} else if (m_width > 0 && m_height > 0) {
 				const uint32_t height = min(m_height, h);
 				for (uint32_t i = 0; i < height; i++)
