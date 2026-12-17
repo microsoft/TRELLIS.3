@@ -3,7 +3,7 @@ torch>=2.15.0
 torchvision
 numpy
 Pillow
-transformers>=5.14.1,<6
+transformers>=5.27.1,<6
 accelerate
 safetensors
 moderngl
