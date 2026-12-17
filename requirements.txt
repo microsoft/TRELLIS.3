@@ -1,5 +1,5 @@
 # CUDA PyTorch and Mesa EGL/llvmpipe are required; no training-only packages.
-torch>=2.6
+torch>=2.15.0
 torchvision
 numpy
 Pillow
