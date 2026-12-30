@@ -1,0 +1,12 @@
+include CHANGELOG.md
+include LICENSE
+include README.md
+include RELEASE.md
+include pyproject.toml
+include setup.py
+include docs/topology.md
+include docs/topology_algorithm_zh.md
+
+recursive-include src *.cpp *.cu *.cuh *.h
+recursive-include tests *.py
+recursive-include third_party/xatlas *.cpp *.h

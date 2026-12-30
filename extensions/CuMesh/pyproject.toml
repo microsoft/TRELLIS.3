@@ -1,0 +1,32 @@
+[build-system]
+requires = [
+    "setuptools>=64",
+    "wheel",
+    "torch",
+]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "cumesh"
+dynamic = ["version"]
+description = "Cuda mesh utils"
+requires-python = ">=3.8"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Jianfeng Xiang", email = "belljig@outlook.com" }
+]
+dependencies = [
+    "torch>=2.4.0",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7",
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "cumesh._version.__version__" }

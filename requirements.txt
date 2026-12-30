@@ -1,0 +1,20 @@
+# CUDA PyTorch and Mesa EGL/llvmpipe are required; no training-only packages.
+torch>=2.15.0
+torchvision
+numpy
+Pillow
+transformers>=5.27.1,<6
+accelerate
+safetensors
+moderngl
+glcontext
+trimesh
+tqdm
+ninja
+gradio>=6.33.0,<7
+easydict
+scipy
+opencv-python-headless
+timm
+imageio
+imageio-ffmpeg

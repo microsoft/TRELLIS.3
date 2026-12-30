@@ -1,0 +1,1 @@
+"""Multimodal prompt templates."""
