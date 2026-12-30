@@ -1,0 +1,118 @@
+[
+  {
+    "id": "qianfo",
+    "task": "refinement",
+    "title": [
+      "千佛造像：由整体到局部",
+      "Thousand Buddhas: from whole to detail"
+    ],
+    "description": [
+      "跨尺度级联与局部精修。不同分辨率的网格渲染展示重复造像和细密雕刻。",
+      "Cross-scale generation and local refinement reveal repeated figures and intricate carving."
+    ],
+    "media": [
+      {
+        "src": "assets/featured/qianfo_teaser.jpg",
+        "type": "image"
+      },
+      {
+        "src": "assets/featured/qianfo_shrine_1k2k4k.jpg",
+        "type": "image"
+      },
+      {
+        "src": "assets/featured/qianfo_band2_refine.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "foodtruck",
+    "task": "editing",
+    "title": [
+      "履带餐车：逐轮构建",
+      "Tracked food truck: iterative creation"
+    ],
+    "description": [
+      "在已有车体上依次生成出餐口、车顶烤炉与台面，展示目标域编辑序列。",
+      "A serving hatch, roof oven and counter are added to an existing vehicle through target-domain edits."
+    ],
+    "media": [
+      {
+        "src": "assets/featured/edit_foodtruck_b.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "witch",
+    "task": "editing",
+    "title": [
+      "角色：装备与结构编辑",
+      "Character: equipment & structure edits"
+    ],
+    "description": [
+      "从角色基础形体出发，逐轮加入法杖与机械翼。图中展示的是编辑序列，而非新的输入条件。",
+      "A character gains a staff and mechanical wings over successive edits. These panels show an editing sequence, not new input conditions."
+    ],
+    "media": [
+      {
+        "src": "assets/featured/edit_witch.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "market",
+    "task": "generation",
+    "title": [
+      "中世纪街区",
+      "Medieval market"
+    ],
+    "description": [
+      "4096³ 街区几何：多栋建筑、庭院与街道作为一个有限场景生成。",
+      "A bounded 4096³ scene combines multiple buildings, courtyards and streets."
+    ],
+    "media": [
+      {
+        "src": "assets/featured/market_4096.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  {
+    "id": "garden",
+    "task": "reconstruction",
+    "title": [
+      "真实场景重建：Garden",
+      "Real-scene reconstruction: Garden"
+    ],
+    "description": [
+      "Mip-NeRF 360 照片与有效 2048³ 重建几何对照；只有锚点帧对齐实际拍摄相机。",
+      "Mip-NeRF 360 photos alongside effective 2048³ geometry. Only anchor frames align with actual capture cameras."
+    ],
+    "media": [
+      {
+        "src": "assets/featured/recon_garden.mp4",
+        "type": "video"
+      }
+    ]
+  },
+  {
+    "id": "bonsai",
+    "task": "reconstruction",
+    "title": [
+      "真实场景重建：Bonsai",
+      "Real-scene reconstruction: Bonsai"
+    ],
+    "description": [
+      "照片与白模渲染对照。照片之间的过渡不代表新增真实拍摄视角。",
+      "Photos compared with untextured renders. Transitions between photos are not additional captured views."
+    ],
+    "media": [
+      {
+        "src": "assets/featured/recon_bonsai.mp4",
+        "type": "video"
+      }
+    ]
+  }
+]
