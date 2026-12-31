@@ -2,6 +2,8 @@
 
 # A Unified 3D Generation Model for the Agent Era
 
+[[Project Page]](https://microsoft.github.io/TRELLIS.3/)
+
 **TRELLIS.3** is a unified 3D generative model that lets creators and agents compose geometric operations at inference time. The same model can generate a whole shape, refine a surface, or update a selected region while preserving the surrounding geometry.
 
 The teaser shows workflows from the technical report. This repository currently provides **shape generation inference code**.
