@@ -2,7 +2,7 @@
 
 # A Unified 3D Generation Model for the Agent Era
 
-[[Project Page]](https://microsoft.github.io/TRELLIS.3/)
+[[Project Page]](https://microsoft.github.io/TRELLIS.3/) [[Paper]](https://arxiv.org/abs/2612.49085)
 
 **TRELLIS.3** is a unified 3D generative model that lets creators and agents compose geometric operations at inference time. The same model can generate a whole shape, refine a surface, or update a selected region while preserving the surrounding geometry.
 
@@ -116,10 +116,10 @@ The code is released under the [MIT License](LICENSE). Third-party components an
 ## 📚 Citation
 
 ```bibtex
-@techreport{xiang2026trellis3,
+@article{xiang2026trellis3,
     title={A Unified {3D} Generation Model for the Agent Era},
     author={Xiang, Jianfeng and Xu, Sicheng and Wang, Ruicheng and Lv, Zelong and Dong, Yue and Yang, Jiaolong},
-    institution={Microsoft Research},
+    journal={arXiv preprint arXiv:2612.49085},
     year={2026}
 }
 ```
