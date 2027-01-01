@@ -13,7 +13,7 @@ import threading
 from types import MethodType, SimpleNamespace
 import weakref
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 import torch
 import torch.nn.functional as F
 from .multimodal_conditioning import MultimodalConditioner as _SequenceConditioner
@@ -26,7 +26,8 @@ _RNG_LOCK = threading.RLock()
 class PreparedShapeImages:
     """One sample, ALL ordered views (including appearance), stored on CPU.
 
-    ``originals`` contain untouched source RGB pixels. ``tensors`` are canonical
+    ``originals`` contain untouched source RGB pixels; files are decoded in
+    EXIF display orientation, PIL inputs are used as given. ``tensors`` are canonical
     alpha-composited CHW float32 conditions. ``condition_to_source`` maps pixel
     centres of each condition image to its original image (3x3 float64 affine).
     ``original_alphas`` retain input/RMBG masks for compositing region crops.
@@ -95,6 +96,17 @@ def _isolated_rng(device, seed=None):
                 yield
         finally:
             np.random.set_state(state)
+
+
+def _open_image(path):
+    """Decode a file in display orientation: apply EXIF orientation as viewers do."""
+    with Image.open(path) as opened:
+        image = opened.copy()
+    try:
+        return ImageOps.exif_transpose(image)
+    except Exception:
+        # Unreadable EXIF must not reject pixels that decoded; keep them as stored.
+        return image
 
 
 def _canonical_image(image, size):
@@ -1262,11 +1274,7 @@ class Trellis3ShapeToolkit:
         originals, views, tensors, transforms, records, alphas = [], [], [], [], [], []
         try:
             for value in images:
-                if isinstance(value, Image.Image):
-                    source = value.copy()
-                else:
-                    with Image.open(value) as opened:
-                        source = opened.copy()
+                source = value.copy() if isinstance(value, Image.Image) else _open_image(value)
                 if "A" in source.getbands() or "transparency" in source.info:
                     source = source.convert("RGBA")
                 original = source.convert("RGB")
